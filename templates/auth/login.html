@@ -1,0 +1,32 @@
+{%extends "base/base.html"%}
+{%load static%}
+
+{%block title%}Login - Biofresco{%endblock%}
+
+{%block body_class%}login-body{%endblock%}
+
+{%block content %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="error-msj django-msj {{ message.tags }}">
+            <p>{{ message }}</p>
+        </div>
+    {% endfor %}
+{% endif %}
+<form action="{%url 'login'%}" method="POST" class="form-login" id="form">
+    {%csrf_token%}
+    <img class="img-login" src="{%static 'imagenes/Biofresco Logo.webp'%}" alt="Logo Biofresco">
+    <div class="inputs-box">
+        <div class="box correo-box">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" autocomplete="off" name="correo">
+        </div>
+        <div class="box password-box">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password">
+        </div>
+    </div>
+    <a href="https://www.youtube.com/watch?v=u3HVMKQdYaA" class="recuperar" target="_blank" rel="noreferrer">¿Olvidaste tu Password?</a>
+    <button class="btn-ingresar-login">Ingresar</button>
+</form>
+{%endblock%}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {%load static%} 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biofresco">
+    <!-- Preconectar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Carga Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Icono Pestanna -->
+    <link rel="shortcut icon" href="{%static 'imagenes/Biofresco Logo.webp'%}" type="image/x-icon">
+    <!-- CSS -->
+    <link rel="preload" href="{%static 'css/estilo.css'%}" as="style">
+    <link rel="stylesheet" href="{%static 'css/estilo.css'%}">
+    <title>{%block title%}{%endblock%}</title>
+</head>
+<body class="{%block body_class%}{%endblock%}">
+    {%block content%}
+    
+    {%endblock%}
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

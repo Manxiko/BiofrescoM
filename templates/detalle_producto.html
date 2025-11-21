@@ -1,0 +1,46 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Detalle de Producto{% endblock %}
+{% block body_class %}detalle-body{% endblock %}
+
+{% block content %}
+<div class="barra-superior">
+    <img src="{% static 'imagenes/Biofresco Logo.webp' %}" alt="Logo Biofresco" class="logo-panel">
+
+    {% if user.is_authenticated %}
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout">Cerrar sesión</button>
+        </form>
+    {% endif %}
+</div>
+
+<div class="detalle-container">
+    <div class="detalle-card">
+        <div class="detalle-imagen">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+            {% else %}
+                <p>Sin imagen disponible</p>
+            {% endif %}
+        </div>
+
+        <div class="detalle-info">
+            <h2>{{ producto.nombre }}</h2>
+            <p><strong>Número de Lote:</strong> {{ producto.numero_lote }}</p>
+            <p><strong>Categoría:</strong> {{ producto.tipo }}</p>
+            <p><strong>Cantidad:</strong> {{ producto.cantidad }}</p>
+            <p><strong>Fecha de Vencimiento:</strong> {{ producto.fecha_caducidad }}</p>
+            <p><strong>Registro Compra:</strong> {{ producto.registro_compra }}</p>
+            {% if producto.descripcion %}
+                <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="volver-container">
+        <a href="{% url 'index' %}" class="btn-volver">Volver al Inventario</a>
+    </div>
+</div>
+{% endblock %}

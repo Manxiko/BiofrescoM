@@ -1,0 +1,66 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Agregar Producto{% endblock %}
+{% block body_class %}inventario-body{% endblock %}
+
+{% block content %}
+<div class="barra-superior">
+    <img src="{% static 'imagenes/Biofresco Logo.webp' %}" alt="Logo Biofresco" class="logo-panel">
+
+    {% if user.is_authenticated %}
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout">Cerrar sesión</button>
+        </form>
+    {% endif %}
+</div>
+
+<h2 class="titulo-formulario">Agregar Nuevo Producto</h2>
+
+<form method="post" enctype="multipart/form-data" class="form-tabla">
+    {% csrf_token %}
+    <table class="tabla-formulario">
+        <tr>
+            <th>Número de Lote</th>
+            <td>{{ form.numero_lote }}</td>
+        </tr>
+
+        <tr>
+            <th>Nombre Producto</th>
+            <td>{{ form.nombre }}</td>
+        </tr>
+        <tr>
+            <th>Cantidad</th>
+            <td>{{ form.cantidad }}</td>
+        </tr>
+        <tr>
+            <th>Fecha Caducidad</th>
+            <td>{{ form.fecha_caducidad }}</td>
+        </tr>
+        <tr>
+            <th>Tipo Producto</th>
+            <td>{{ form.tipo }}</td>
+        </tr>
+        <tr>
+            <th>Registro Compra</th>
+            <td>{{ form.registro_compra }}</td>
+        </tr>
+        <tr>
+            <th>Imagen Producto</th>
+            <td>
+                {{ form.imagen }}
+                <div class="preview-container">
+                    <img id="preview-img" src="#" alt="Vista previa" style="display:none;">
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="acciones-crud">
+        <button type="submit" class="btn-agregar">Guardar Producto</button>
+        <a href="{% url 'index' %}" class="btn-volver">Volver al Inventario</a>
+    </div>
+</form>
+
+{% endblock %}

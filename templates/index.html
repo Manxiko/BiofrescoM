@@ -1,0 +1,71 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Inventario{% endblock %}
+{% block body_class %}inventario-body{% endblock %}
+
+{% block content %}
+<div class="barra-superior">
+    <img src="{% static 'imagenes/Biofresco Logo.webp' %}" alt="Logo Biofresco" class="logo-panel">
+
+    {% if user.is_authenticated %}
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout">Cerrar sesión</button>
+        </form>
+    {% endif %}
+</div>
+
+<h2>Inventario de Productos</h2>
+
+<div class="categorias">
+    <button onclick="filtrarCategoria('Frutas')">Frutas</button>
+    <button onclick="filtrarCategoria('Verduras')">Verduras</button>
+    <button onclick="filtrarCategoria('Preelaborados')">Preelaborados</button>
+    <button onclick="filtrarCategoria('Frutos Secos')">Frutos Secos</button>
+</div>
+
+<div class="acciones">
+    <input type="text" id="buscador" placeholder="Buscar producto..." onkeyup="buscarProducto()">
+    <a href="{% url 'agregar_producto' %}" class="btn-agregar">Agregar Producto</a>
+</div>
+
+<table class="tabla-crud tabla-productos">
+    <thead>
+        <tr>
+            <th>Número de Lote</th>
+            <th>Imagen</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Vencimiento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr data-categoria="{{ producto.tipo }}">
+            <td>{{ producto.numero_lote }}</td>
+            <td>
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% else %}
+                    <p>Sin imagen</p>
+                {% endif %}
+            </td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.cantidad }}</td>
+            <td>{{ producto.fecha_caducidad }}</td>
+            <td>
+                <a href="{% url 'detalle_producto' producto.id %}" class="btn-verdetalles">Ver Producto</a>
+                <a href="{% url 'editar_producto' producto.id %}" class="btn-editar">Editar</a>
+                <a href="{% url 'eliminar_producto' producto.id %}" class="btn-eliminar" onclick="return confirm('¿Eliminar este producto?')">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No hay productos registrados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
